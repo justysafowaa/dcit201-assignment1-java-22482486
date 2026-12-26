@@ -1,4 +1,28 @@
-package PACKAGE_NAME;
+public class CommissionEmployee extends Employee {
+    private double salesTotal;
+    private double commissionRate;
 
-public class CommissionEmployee {
+    public CommissionEmployee(String name, int staffId, float baseSalary, double salesTotal, double commissionRate) {
+        super(name, staffId, baseSalary);
+        this.salesTotal = salesTotal;
+        this.commissionRate = commissionRate;
+    }
+
+    public double getSalesTotal() {
+        return salesTotal;
+    }
+
+    public double getCommissionRate() {
+        return commissionRate;
+    }
+
+    @Override
+    public double calculatePay() {
+        return super.calculatePay() + (salesTotal * commissionRate);
+    }
+
+    @Override
+    public String getRole() {
+        return "Commission";
+    }
 }

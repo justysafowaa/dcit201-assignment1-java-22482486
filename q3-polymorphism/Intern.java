@@ -1,4 +1,10 @@
-package PACKAGE_NAME;
+public class Intern extends Employee {
+    public Intern(String name, int staffId) {
+        super(name, staffId, 1200.0f);
+    }
 
-public class Intern {
+    @Override
+    public String getRole() {
+        return "Intern";
+    }
 }

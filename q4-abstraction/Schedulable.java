@@ -1,4 +1,3 @@
-package PACKAGE_NAME;
-
-public class Schedulable {
+public interface Schedulable {
+    String schedule(String dateTime);
 }

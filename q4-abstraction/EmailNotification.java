@@ -1,4 +1,34 @@
-package PACKAGE_NAME;
+public class EmailNotification extends Notification implements Schedulable {
 
-public class EmailNotification {
+    public EmailNotification(String recipient, String message) {
+        super(recipient, message);
+    }
+
+    @Override
+    public String getChannel() {
+        return "Email";
+    }
+
+    @Override
+    public boolean isValidRecipient() {
+        String r = getRecipient();
+        if (r == null) {
+            return false;
+        }
+        int atIndex = r.indexOf('@');
+        if (atIndex <= 0) {
+            return false;
+        }
+        return r.indexOf('.', atIndex + 1) > atIndex + 1;
+    }
+
+    @Override
+    public double getCost() {
+        return 0.0;
+    }
+
+    @Override
+    public String schedule(String dateTime) {
+        return "Email scheduled for " + getRecipient() + " at " + dateTime;
+    }
 }
